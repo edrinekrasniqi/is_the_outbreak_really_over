@@ -78,6 +78,18 @@ days_to_95 <- function(silences, W = 0:400) {
   W[which(p_comes_back(silences, W) < 0.05)[1]]
 }
 
+# mean matrix: average number of new cases of each type per case.
+# rows = infector (D, H), columns = new case (D, H).
+mean_matrix <- function(R_D, R_H, eta_D, eta_H) {
+  matrix(c(R_D * (1 - eta_D), R_D * eta_D,
+           R_H * eta_H,       R_H * (1 - eta_H)),
+         nrow = 2, byrow = TRUE)
+}
+
+# largest eigenvalue = R of the whole system (below 1: the outbreak dies out)
+eigen_R <- function(R_D, R_H, eta_D, eta_H) {
+  max(Re(eigen(mean_matrix(R_D, R_H, eta_D, eta_H))$values))
+}
 
 
 
